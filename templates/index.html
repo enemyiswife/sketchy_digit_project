@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手写交互系统</title>
+    <link rel="stylesheet" href="/static/css/canvas.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">手写数字识别与手绘图像检索系统</h1>
+
+        <div class="tab-container">
+            <button class="tab-btn active" data-tab="digit-tab">手写数字识别</button>
+            <button class="tab-btn" data-tab="sketch-tab">手绘图像检索</button>
+            <button class="tab-btn" data-tab="analysis-tab">模型分析</button>
+        </div>
+
+        <!-- 手写数字识别标签页 -->
+        <div class="tab-content active" id="digit-tab">
+            <div class="canvas-container">
+                <canvas id="digit-canvas" class="canvas-wrapper" width="400" height="400"></canvas>
+                <div class="controls">
+                    <button class="btn" id="digit-predict">识别数字</button>
+                    <button class="btn clear" id="digit-clear">清除画布</button>
+                    <div class="result-container">
+                        <h3 class="result-title">识别结果：</h3>
+                        <div class="digit-result" id="digit-result">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="accuracy-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- 手绘图像检索标签页 -->
+        <div class="tab-content" id="sketch-tab">
+            <div class="canvas-container">
+                <canvas id="sketch-canvas" class="canvas-wrapper" width="400" height="400"></canvas>
+                <div class="controls">
+                    <button class="btn" id="sketch-retrieve">检索图像</button>
+                    <button class="btn clear" id="sketch-clear">清除画布</button>
+                </div>
+            </div>
+            <div class="result-container">
+                <h3 class="result-title">检索结果（Top 6）：</h3>
+                <div class="retrieval-results" id="retrieval-results"></div>
+            </div>
+        </div>
+
+        <!-- 模型分析标签页 -->
+        <div class="tab-content" id="analysis-tab">
+            <div class="chart-container">
+                <canvas id="model-comparison-chart"></canvas>
+            </div>
+            <div class="result-container">
+                <h3 class="result-title">模型对比数据</h3>
+                <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse: collapse; margin-top:10px;">
+                    <tr style="background:#f0f0f0;">
+                        <<th>模型类型</</th>
+                        <<th>网络层数</</th>
+                        <<th>参数量（M）</</th>
+                        <<th>运行时间（ms）</</th>
+                        <<th>准确率（%）</</th>
+                    </tr>
+                    <tr>
+                        <td>全连接网络</td>
+                        <td>3</td>
+                        <td>4.8</td>
+                        <td>12.5</td>
+                        <td>92.3</td>
+                    </tr>
+                    <tr>
+                        <td>卷积神经网络</td>
+                        <td>8</td>
+                        <td>1.2</td>
+                        <td>8.7</td>
+                        <td>98.6</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/canvas.js"></script>
+    <script src="/static/js/visualize.js"></script>
+</body>
+</html>
